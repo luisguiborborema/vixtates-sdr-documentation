@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Documentação Visual — Vixtates n8n</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.0/dist/mermaid.min.js"></script>
+<style>
+  :root {
+    --bg: #0f172a;
+    --bg-2: #1e293b;
+    --card: #ffffff;
+    --card-soft: #f8fafc;
+    --ink: #0f172a;
+    --ink-soft: #475569;
+    --accent: #1f3a93;
+    --accent-2: #16a085;
+    --accent-3: #e67e22;
+    --line: #e2e8f0;
+    --chip-bg: #eef2ff;
+    --chip-ink: #1e3a8a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, #f1f5f9 0%, #ffffff 600px);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  header.hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #16a085 100%);
+    color: white;
+    padding: 56px 32px 72px;
+    position: relative;
+    overflow: hidden;
+  }
+  header.hero::after {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,0.08) 0, transparent 35%),
+      radial-gradient(circle at 80% 70%, rgba(255,255,255,0.06) 0, transparent 30%);
+    pointer-events: none;
+  }
+  header .wrap { max-width: 1180px; margin: 0 auto; position: relative; z-index: 1; }
+  header .eyebrow {
+    text-transform: uppercase; letter-spacing: 0.18em; font-size: 12px;
+    opacity: 0.85; margin-bottom: 12px;
+  }
+  header h1 { font-size: 42px; margin: 0 0 12px; font-weight: 800; letter-spacing: -0.02em; }
+  header p.lede { font-size: 18px; opacity: 0.92; max-width: 820px; }
+  header .meta {
+    display: flex; gap: 16px; flex-wrap: wrap; margin-top: 24px;
+    font-size: 13px;
+  }
+  header .meta span {
+    background: rgba(255,255,255,0.12); padding: 6px 14px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+
+  main { max-width: 1180px; margin: -40px auto 64px; padding: 0 32px; position: relative; z-index: 2; }
+
+  .section { background: var(--card); border-radius: 16px; padding: 28px 32px; margin-bottom: 28px; box-shadow: 0 10px 40px -16px rgba(15,23,42,0.18); border: 1px solid var(--line); }
+  .section h2 { margin: 0 0 8px; font-size: 26px; color: var(--accent); letter-spacing: -0.01em; }
+  .section h3 { margin: 22px 0 6px; font-size: 17px; color: var(--accent-2); text-transform: uppercase; letter-spacing: 0.08em; }
+  .section p { margin: 8px 0 12px; color: var(--ink-soft); }
+  .section ul { padding-left: 22px; margin: 8px 0; }
+  .section ul li { margin: 4px 0; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
+  .chip { background: var(--chip-bg); color: var(--chip-ink); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+
+  .grid-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .summary-card {
+    border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+    background: var(--card-soft); display: flex; flex-direction: column; gap: 6px;
+  }
+  .summary-card .num {
+    font-size: 11px; font-weight: 700; color: var(--accent); letter-spacing: 0.16em;
+  }
+  .summary-card .name { font-weight: 700; font-size: 15px; color: var(--ink); }
+  .summary-card .desc { font-size: 13px; color: var(--ink-soft); }
+  .summary-card .trigger {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+    font-weight: 700; color: var(--accent-3); margin-top: 4px;
+  }
+
+  .mermaid-wrap {
+    background: var(--card-soft);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px;
+    overflow-x: auto;
+    margin: 12px 0;
+  }
+  .mermaid { background: transparent; }
+
+  .flow-section { background: var(--card); border-radius: 16px; padding: 0; margin-bottom: 28px; box-shadow: 0 10px 40px -16px rgba(15,23,42,0.18); border: 1px solid var(--line); overflow: hidden; }
+  .flow-header {
+    padding: 22px 32px;
+    background: linear-gradient(135deg, var(--accent) 0%, #2c3e50 100%);
+    color: white;
+    display: flex; gap: 16px; align-items: center;
+  }
+  .flow-header .badge {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.16em; opacity: 0.85;
+  }
+  .flow-header h2 { margin: 4px 0 0; font-size: 26px; letter-spacing: -0.01em; }
+  .flow-header .pill {
+    margin-left: auto; background: rgba(255,255,255,0.18); padding: 6px 14px;
+    border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid rgba(255,255,255,0.25);
+  }
+  .flow-body { padding: 24px 32px 28px; }
+  .flow-body p { color: var(--ink-soft); margin: 8px 0 12px; }
+  .flow-body h3 { margin: 18px 0 6px; font-size: 15px; color: var(--accent-2); text-transform: uppercase; letter-spacing: 0.08em; }
+  .flow-body ul { padding-left: 22px; margin: 4px 0; }
+
+  .two-col { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+
+  .nodes-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  .nodes-table th, .nodes-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  .nodes-table th { background: var(--card-soft); color: var(--ink-soft); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--ink-soft); margin-top: 8px; }
+  .legend .lk { display: inline-flex; align-items: center; gap: 6px; }
+  .legend .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  footer { text-align: center; padding: 32px; color: var(--ink-soft); font-size: 13px; }
+  a.toc-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+  a.toc-link:hover { text-decoration: underline; }
+  .toc { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Documentação Visual</div>
+    <h1>Sistema de Automação Vixtates / Imobzi</h1>
+    <p class="lede">Mapeamento completo da arquitetura n8n: 7 workflows integrados que orquestram atendimento por WhatsApp, qualificação por IA (Isabela / Claude), agendamento no Google Calendar e criação de cards no CRM Imobzi.</p>
+    <div class="meta">
+      <span>7 fluxos</span>
+      <span>165 nós</span>
+      <span>WhatsApp (UAZAPI) · Anthropic · OpenAI · Supabase · Postgres · Redis · Google · Imobzi</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- TOC -->
+<section class="section">
+  <h2>Sumário</h2>
+  <div class="toc">
+    <a class="toc-link" href="#arquitetura">1. Arquitetura geral</a>
+    <a class="toc-link" href="#jornada">2. Jornada do lead</a>
+    <a class="toc-link" href="#fluxo01">3. Fluxo 01 — Orquestrador</a>
+    <a class="toc-link" href="#fluxo02">4. Fluxo 02 — Verifica Agenda</a>
+    <a class="toc-link" href="#fluxo03">5. Fluxo 03 — Agenda Reunião</a>
+    <a class="toc-link" href="#fluxo04">6. Fluxo 04 — Criar Card Imobzi</a>
+    <a class="toc-link" href="#fluxo05">7. Fluxo 05 — Encaminhamento Humano</a>
+    <a class="toc-link" href="#fluxo06">8. Fluxo 06 — Confirmação D-1</a>
+    <a class="toc-link" href="#fluxo07">9. Fluxo 07 — Lembrete H-1</a>
+  </div>
+</section>
+
+<!-- ARQUITETURA -->
+<section id="arquitetura" class="section">
+  <h2>1. Arquitetura geral</h2>
+  <p>Os 7 fluxos compõem uma esteira ponta-a-ponta. O Orquestrador (01) recebe toda mensagem WhatsApp e orquestra as tools de IA. Quando o lead é qualificado, dispara em cascata os fluxos 02 → 03 → 04 → 05. Os fluxos 06 e 07 operam em paralelo via cron para garantir confirmação e lembrete da visita.</p>
+
+  <div class="mermaid-wrap">
+<div class="mermaid">
+flowchart LR
+  classDef trigger fill:#1f3a93,stroke:#1f3a93,color:#fff
+  classDef brain fill:#16a085,stroke:#16a085,color:#fff
+  classDef tool fill:#e67e22,stroke:#e67e22,color:#fff
+  classDef cron fill:#8e44ad,stroke:#8e44ad,color:#fff
+  classDef ext fill:#94a3b8,stroke:#475569,color:#fff
+
+  WA([📱 WhatsApp<br/>UAZAPI]):::ext
+  F01([🧠 01 - Orquestrador<br/>Isabela / Claude]):::brain
+  F02([📅 02 - Verifica Agenda<br/>tool: verificar_agenda]):::tool
+  F03([✅ 03 - Agenda Reunião<br/>tool: agendar_reuniao]):::tool
+  F04([🗂️ 04 - Criar Card Imobzi]):::tool
+  F05([🤝 05 - Encaminhamento Humano]):::tool
+  F06([⏰ 06 - Confirmação D-1<br/>cron 10min]):::cron
+  F07([⏰ 07 - Lembrete H-1<br/>cron 10min]):::cron
+  GC([📆 Google Calendar]):::ext
+  GS([📊 Google Sheets]):::ext
+  IMO([🏠 Imobzi CRM]):::ext
+  SUP([🗄️ Supabase / Postgres]):::ext
+
+  WA -- mensagem cliente --> F01
+  F01 -- status / histórico --> SUP
+  F01 -- tool --> F02
+  F02 --> GC
+  F02 -- horários livres --> F01
+  F01 -- tool após confirmação --> F03
+  F03 --> GC
+  F03 --> GS
+  F03 -- executeWorkflow --> F04
+  F04 --> IMO
+  F04 -- aviso ao corretor --> WA
+  F01 -- bloco STATUS_QUALIFICACAO --> F05
+  F05 -- pausa IA --> SUP
+  F05 -- avisa Gabriel --> WA
+  F06 --> GS
+  F06 --> GC
+  F06 -- confirma 24h antes --> WA
+  F07 --> GS
+  F07 --> GC
+  F07 -- lembra 1h antes --> WA
+</div>
+  </div>
+
+  <h3>Os 7 fluxos em um piscar</h3>
+  <div class="grid-summary">
+    <div class="summary-card">
+      <div class="num">01</div>
+      <div class="name">Orquestrador</div>
+      <div class="desc">Cérebro central. Recebe WhatsApp, processa mídia, roda a IA Isabela.</div>
+      <div class="trigger">Webhook POST</div>
+    </div>
+    <div class="summary-card">
+      <div class="num">02</div>
+      <div class="name">Verifica Agenda</div>
+      <div class="desc">Tool da IA: consulta Google Calendar e retorna se intervalo está livre.</div>
+      <div class="trigger">Webhook (Tool)</div>
+    </div>
+    <div class="summary-card">
+      <div class="num">03</div>
+      <div class="name">Agenda Reunião</div>
+      <div class="desc">Tool da IA: cria evento no Calendar, registra no Sheets e chama o 04.</div>
+      <div class="trigger">Webhook (Tool)</div>
+    </div>
+    <div class="summary-card">
+      <div class="num">04</div>
+      <div class="name">Criar Card Imobzi</div>
+      <div class="desc">Cria contato/deal/tarefa no Imobzi e avisa o corretor responsável.</div>
+      <div class="trigger">Webhook + Sub-fluxo</div>
+    </div>
+    <div class="summary-card">
+      <div class="num">05</div>
+      <div class="name">Encaminhamento Humano</div>
+      <div class="desc">Pausa a IA no Supabase e dispara mensagem para o Gabriel.</div>
+      <div class="trigger">Sub-fluxo</div>
+    </div>
+    <div class="summary-card">
+      <div class="num">06</div>
+      <div class="name">Confirmação D-1</div>
+      <div class="desc">Envia confirmação ao cliente 1 dia antes da visita.</div>
+      <div class="trigger">Cron 10 min</div>
+    </div>
+    <div class="summary-card">
+      <div class="num">07</div>
+      <div class="name">Lembrete H-1</div>
+      <div class="desc">Envia lembrete ao cliente 1 hora antes da visita.</div>
+      <div class="trigger">Cron 10 min</div>
+    </div>
+  </div>
+</section>
+
+<!-- JORNADA -->
+<section id="jornada" class="section">
+  <h2>2. Jornada do lead — fluxo ponta-a-ponta</h2>
+  <p>Visão linear do que acontece da primeira mensagem até a visita confirmada.</p>
+  <div class="mermaid-wrap">
+<div class="mermaid">
+sequenceDiagram
+  autonumber
+  participant C as Cliente (WhatsApp)
+  participant O as 01 Orquestrador
+  participant IA as Isabela (Claude)
+  participant V as 02 Verifica Agenda
+  participant A as 03 Agenda Reunião
+  participant I as 04 Card Imobzi
+  participant H as 05 Handoff Humano
+  participant G as Gabriel (Corretor)
+  participant L6 as 06 D-1
+  participant L7 as 07 H-1
+
+  C->>O: Mensagem (texto/áudio/imagem/PDF)
+  O->>O: Filtra, normaliza mídia, busca status no Supabase
+  O->>O: Acumula bolhas no Redis e consolida
+  O->>IA: Bloco consolidado + memória Redis
+  IA-->>C: Pergunta nome / orçamento / pagamento / perfil
+  Note over IA,C: Funil "Fast Track" obrigatório
+  IA->>O: Chama tool buscar_imoveis_exatos
+  O->>IA: JSON com imóveis (link metadata.url)
+  IA-->>C: Apresenta imóvel + link oficial
+  IA->>V: Tool verificar_agenda
+  V-->>IA: Horários livres
+  IA-->>C: Propõe 2 horários
+  C-->>IA: Confirma horário
+  IA->>A: Tool agendar_reuniao (+ [STATUS_QUALIFICACAO])
+  A->>A: Cria evento Calendar + linha Sheets
+  A->>I: executeWorkflow
+  I->>I: Cria contato, deal e tarefa no Imobzi
+  I-->>G: WhatsApp com resumo do lead
+  O->>H: ifAgendamentoCompleto detectou bloco
+  H->>H: Pausa IA no Supabase
+  H-->>G: Mensagem de handoff (wa.me + resumo)
+  Note over O,H: IA fica pausada até /reativar do corretor
+  L6-->>C: 24h antes — confirmação
+  L7-->>C: 1h antes — lembrete
+</div>
+  </div>
+</section>
+
+<!-- FLUXO 01 -->
+<section id="fluxo01" class="flow-section">
+  <div class="flow-header">
+    <div>
+      <div class="badge">FLUXO 01</div>
+      <h2>Orquestrador — Cérebro do Sistema</h2>
+    </div>
+    <span class="pill">70 nós · Webhook POST</span>
+  </div>
+  <div class="flow-body">
+    <div class="chips">
+      <span class="chip">Anthropic Claude</span>
+      <span class="chip">LangChain Agent</span>
+      <span class="chip">Redis (memória + buffer)</span>
+      <span class="chip">Supabase status</span>
+      <span class="chip">OpenAI Whisper + Vision</span>
+      <span class="chip">UAZAPI</span>
+    </div>
+    <p>É o cérebro de todo o atendimento. Recebe a mensagem do WhatsApp, decide se a IA está ativa, processa mídia, roteia para a Isabela e devolve a resposta dividida em parágrafos.</p>
+
+    <div class="two-col">
+      <div class="mermaid-wrap">
+<div class="mermaid">
+flowchart TD
+  classDef trigger fill:#1f3a93,stroke:#1f3a93,color:#fff
+  classDef dec fill:#fff3cd,stroke:#e67e22,color:#1f2937
+  classDef ia fill:#16a085,stroke:#16a085,color:#fff
+  classDef tool fill:#eef2ff,stroke:#1f3a93,color:#1f3a93
+  classDef out fill:#dcfce7,stroke:#15803d,color:#14532d
+  classDef store fill:#f1f5f9,stroke:#475569,color:#1f2937
+
+  WH([Webhook UAZAPI]):::trigger
+  FILT[Filtrar Mensagem]:::store
+  TD[trataDados]:::store
+  SUP[procura/cria contato Supabase]:::store
+  ST{verificaStatusIA}:::dec
+  DIR{Direção da mensagem}:::dec
+  HUM[avalia humano · /reativar]:::dec
+  PAUSE[Pausa / Reativa IA]:::store
+  ROT{roteiaParaIaOuHumano}:::dec
+  SW{Switch tipo de mídia}:::dec
+  TXT[Texto direto]:::store
+  AUD[Whisper transcribe]:::store
+  IMG[Vision analyze]:::store
+  PDF[Extract PDF]:::store
+  BUF[Redis: lista + Wait]:::store
+  AG[Agent · Isabela]:::ia
+  T1[verificar_agenda]:::tool
+  T2[agendar_reuniao]:::tool
+  T3[simular_financiamento]:::tool
+  T4[buscar_imoveis_exatos]:::tool
+  T5[descobrir_cidade_bairro]:::tool
+  T6[infos_vixtates]:::tool
+  SEP[Separador · Split · Loop]:::store
+  ENV[Envia mensagem · UAZAPI]:::out
+  LOCK[salvaLockIA]:::store
+  IFA{Agendamento completo?}:::dec
+  H5[Chama Fluxo 05]:::out
+  HIST[salva Histórico Postgres]:::store
+
+  WH --> FILT --> TD --> SUP --> ST --> DIR
+  DIR -->|cliente| HUM
+  DIR -->|corretor| ROT
+  HUM --> PAUSE --> HIST
+  ROT -->|IA ativa| SW
+  ROT -->|pausada| HIST
+  SW --> TXT
+  SW --> AUD
+  SW --> IMG
+  SW --> PDF
+  TXT --> BUF
+  AUD --> BUF
+  IMG --> BUF
+  PDF --> BUF
+  BUF --> AG
+  T1 -.tool.-> AG
+  T2 -.tool.-> AG
+  T3 -.tool.-> AG
+  T4 -.tool.-> AG
+  T5 -.tool.-> AG
+  T6 -.tool.-> AG
+  AG --> SEP --> LOCK --> ENV
+  AG --> IFA
+  IFA -->|sim| H5
+  ENV --> HIST
+</div>
+      </div>
+      <div>
+        <h3>Etapas-chave</h3>
+        <ul>
+          <li><strong>Entrada</strong>: Webhook → filtro → trataDados.</li>
+          <li><strong>Roteamento</strong>: status no Supabase (active/pause).</li>
+          <li><strong>Direção</strong>: mensagem do cliente vs. comando do corretor (<code>/reativar</code>).</li>
+          <li><strong>Mídia</strong>: Switch3 separa texto, áudio (Whisper), imagem (Vision) e PDF (Extract).</li>
+          <li><strong>Buffer</strong>: bolhas curtas vão para uma lista Redis com Wait, depois são consolidadas.</li>
+          <li><strong>Agente</strong>: LangChain Agent + Claude + 6 tools.</li>
+          <li><strong>Saída</strong>: resposta dividida em parágrafos e enviada via UAZAPI.</li>
+          <li><strong>Pós</strong>: se a resposta contém <code>[STATUS_QUALIFICACAO]</code>, dispara o Fluxo 05.</li>
+        </ul>
+        <h3>Tools conectadas à IA</h3>
+        <ul>
+          <li><strong>infos_vixtates</strong> — dados da empresa.</li>
+          <li><strong>verificar_agenda</strong> → Fluxo 02.</li>
+          <li><strong>agendar_reuniao</strong> → Fluxo 03.</li>
+          <li><strong>simular_financiamento</strong> — Tool Code v2.1 (MCMV / SBPE / Banestes).</li>
+          <li><strong>descobrir_cidade_bairro</strong> — dicionário Grande Vitória.</li>
+          <li><strong>buscar_imoveis_exatos</strong> — RPC Supabase <code>buscar_imoveis_v3</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLUXO 02 -->
+<section id="fluxo02" class="flow-section">
+  <div class="flow-header">
+    <div>
+      <div class="badge">FLUXO 02</div>
+      <h2>Verifica Agenda</h2>
+    </div>
+    <span class="pill">6 nós · Tool da Isabela</span>
+  </div>
+  <div class="flow-body">
+    <p>Tool consultada pela IA antes de propor qualquer horário. Recebe data + janela, varre o Google Calendar e responde se há conflito.</p>
+    <div class="two-col">
+      <div class="mermaid-wrap">
+<div class="mermaid">
+flowchart LR
+  classDef trigger fill:#1f3a93,stroke:#1f3a93,color:#fff
+  classDef proc fill:#f1f5f9,stroke:#475569,color:#1f2937
+  classDef dec fill:#fff3cd,stroke:#e67e22,color:#1f2937
+  classDef out fill:#dcfce7,stroke:#15803d,color:#14532d
+
+  W([Webhook 423cbeeb...]):::trigger
+  C[Code JS · monta ISO -03:00]:::proc
+  G[Google Calendar · getAll]:::proc
+  IF{Lista vazia?}:::dec
+  Y[Respond · LIVRE]:::out
+  N[Respond · OCUPADO]:::out
+
+  W --> C --> G --> IF
+  IF -->|sim| Y
+  IF -->|não| N
+</div>
+      </div>
+      <div>
+        <h3>Payload de entrada</h3>
+        <pre style="background:#f8fafc;border:1px solid var(--line);padding:10px;border-radius:8px;font-size:12px;overflow:auto;">{
+  "data": "2026-05-12",
+  "hora_inicial": "14:00",
+  "hora_final": "16:00"
+}</pre>
+        <h3>Observações</h3>
+        <ul>
+          <li>Timezone fixo em <code>-03:00</code> (São Paulo).</li>
+          <li>Operador <em>empty</em> no IF — qualquer evento no range bloqueia o horário.</li>
+          <li>Resposta diretamente para o agente, que decide o próximo passo.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLUXO 03 -->
+<section id="fluxo03" class="flow-section">
+  <div class="flow-header">
+    <div>
+      <div class="badge">FLUXO 03</div>
+      <h2>Agenda Reunião</h2>
+    </div>
+    <span class="pill">7 nós · Tool da Isabela</span>
+  </div>
+  <div class="flow-body">
+    <p>Tool acionada quando o cliente confirma um horário. Cria o evento no Google Calendar, persiste o agendamento na planilha e dispara em cadeia o Fluxo 04 (Criar Card Imobzi).</p>
+    <div class="two-col">
+      <div class="mermaid-wrap">
+<div class="mermaid">
+flowchart LR
+  classDef trigger fill:#1f3a93,stroke:#1f3a93,color:#fff
+  classDef proc fill:#f1f5f9,stroke:#475569,color:#1f2937
+  classDef ext fill:#fef3c7,stroke:#b45309,color:#78350f
+  classDef out fill:#dcfce7,stroke:#15803d,color:#14532d
+
+  W([Webhook 3f8aa4aa...]):::trigger
+  C[Code JS · normaliza valor/datas]:::proc
+  G[Google Calendar · createEvent]:::ext
+  S[Google Sheets · appendRow]:::ext
+  E[Edit Fields · empacota payload]:::proc
+  X[executeWorkflow · 04 Criar Card]:::out
+
+  W --> C --> G --> S --> E --> X
+</div>
+      </div>
+      <div>
+        <h3>Campos no payload</h3>
+        <ul>
+          <li><strong>nome</strong>, <strong>telefone</strong> do lead.</li>
+          <li><strong>data</strong>, <strong>hora_inicial</strong>, <strong>hora_final</strong>.</li>
+          <li><strong>intencao</strong> — <code>BUY</code> ou <code>RENT</code>.</li>
+          <li><strong>codigo_imovel</strong>, <strong>valor</strong>.</li>
+          <li><strong>resumo</strong> — bloco <code>[STATUS_QUALIFICACAO]</code> da Isabela.</li>
+        </ul>
+        <h3>Truque útil</h3>
+        <p>A função <code>converterParaNumero</code> transforma "500 mil", "1,2 milhão" e variações em <code>Number</code>, evitando erros do Imobzi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLUXO 04 -->
+<section id="fluxo04" class="flow-section">
+  <div class="flow-header">
+    <div>
+      <div class="badge">FLUXO 04</div>
+      <h2>Criar Card Imobzi</h2>
+    </div>
+    <span class="pill">54 nós · Webhook + Sub-fluxo</span>
+  </div>
+  <div class="flow-body">
+    <p>Cria o registro completo no CRM Imobzi e dispara a notificação para o corretor responsável pelo imóvel via WhatsApp.</p>
+    <div class="mermaid-wrap">
+<div class="mermaid">
+flowchart TD
+  classDef trigger fill:#1f3a93,stroke:#1f3a93,color:#fff
+  classDef proc fill:#f1f5f9,stroke:#475569,color:#1f2937
+  classDef api fill:#fef3c7,stroke:#b45309,color:#78350f
+  classDef dec fill:#fff3cd,stroke:#e67e22,color:#1f2937
+  classDef out fill:#dcfce7,stroke:#15803d,color:#14532d
+
+  X1([Webhook 7d932c1a...]):::trigger
+  X2([Executed by Another Workflow]):::trigger
+  GS[Google Sheets · imóvel]:::api
+  GC[Get Contact · /v1/contact/exists]:::api
+  IF1{Contato existe?}:::dec
+  CP[Criar Pessoa Imobzi · /v1/persons]:::api
+  CC[Criar Card Imobzi · /v1/deals]:::api
+  TR[Cria tarefa Reunião · /v1/calendar]:::api
+  GP[Get por código · /v1/property/code]:::api
+  ORG[Organiza imóveis e brokers]:::proc
+  SW{Switch corretor}:::dec
+  GAB[Envia mensagem · Gabriel]:::out
+  MAL[Envia mensagem · Malaquias]:::out
+  RES[Resumo final ao corretor]:::out
+
+  X1 --> GC
+  X2 --> GS --> GC
+  GC --> IF1
+  IF1 -->|sim| CC
+  IF1 -->|não| CP --> CC
+  CC --> TR --> GP --> ORG --> SW
+  SW -->|Gabriel Caldeira| GAB --> RES
+  SW -->|Malaquias Ferreira| MAL --> RES
+</div>
+    </div>
+    <div class="two-col">
+      <div>
+        <h3>Dois ramos paralelos</h3>
+        <ul>
+          <li><strong>Marcar Reunião</strong> — quando ainda não há visita agendada (pipeline INTERESSE).</li>
+          <li><strong>Cria tarefa Visita</strong> — quando o cliente já marcou (pipeline VISITA).</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Endpoints Imobzi</h3>
+        <ul>
+          <li><code>GET /v1/contact/exists</code></li>
+          <li><code>GET /v1/property/code/{codigo}</code></li>
+          <li><code>GET /v1/users?user_name=</code></li>
+          <li><code>POST /v1/persons</code></li>
+          <li><code>POST /v1/deals</code></li>
+          <li><code>POST /v1/calendar</code></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLUXO 05 -->
+<section id="fluxo05" class="flow-section">
+  <div class="flow-header">
+    <div>
+      <div class="badge">FLUXO 05</div>
+      <h2>Encaminhamento Humano</h2>
+    </div>
+    <span class="pill">11 nós · Sub-fluxo</span>
+  </div>
+  <div class="flow-body">
+    <p>Sub-workflow disparado pelo Orquestrador quando a IA imprime o bloco <code>[STATUS_QUALIFICACAO]</code>. Pausa a IA daquele contato no Supabase, monta a mensagem para o corretor e avisa via WhatsApp.</p>
+    <div class="two-col">
+      <div class="mermaid-wrap">
+<div class="mermaid">
+flowchart LR
+  classDef trigger fill:#1f3a93,stroke:#1f3a93,color:#fff
+  classDef proc fill:#f1f5f9,stroke:#475569,color:#1f2937
+  classDef db fill:#e0e7ff,stroke:#3730a3,color:#1e1b4b
+  classDef out fill:#dcfce7,stroke:#15803d,color:#14532d
+
+  T([executeWorkflow · recebeTransferencia]):::trigger
+  D[trataDados]:::proc
+  P[Pausa IA · Supabase chats=pause]:::db
+  M[criaMensagemEquipe · wa.me + resumo]:::proc
+  E[Enviar Mensagem · TAKEAT]:::out
+  R[retornoWorkflow]:::out
+
+  T --> D --> P --> M --> E --> R
+</div>
+      </div>
+      <div>
+        <h3>Importante</h3>
+        <ul>
+          <li>Usa instância <strong>automate-takeat.uazapi.com</strong> para mensagem ao corretor.</li>
+          <li>Inclui dois nós Postgres de manutenção: <code>deletaHistoricoChatN8n</code> e <code>deletaConteudoChats</code>.</li>
+          <li>A IA só volta com o comando <code>/reativar</code> digitado pelo corretor — processado no Fluxo 01.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLUXO 06 -->
+<section id="fluxo06" class="flow-section">
+  <div class="flow-header">
+    <div>
+      <div class="badge">FLUXO 06</div>
+      <h2>Confirmação 1 dia antes do agendamento (D-1)</h2>
+    </div>
+    <span class="pill">9 nós · Cron 10 min</span>
+  </div>
+  <div class="flow-body">
+    <p>A cada 10 minutos varre a planilha de agendamentos e envia a confirmação para todos os clientes com visita programada para o dia seguinte.</p>
+    <div class="mermaid-wrap">
+<div class="mermaid">
+flowchart LR
+  classDef trigger fill:#8e44ad,stroke:#8e44ad,color:#fff
+  classDef proc fill:#f1f5f9,stroke:#475569,color:#1f2937
+  classDef api fill:#fef3c7,stroke:#b45309,color:#78350f
+  classDef dec fill:#fff3cd,stroke:#e67e22,color:#1f2937
+  classDef out fill:#dcfce7,stroke:#15803d,color:#14532d
+
+  S([Schedule · 10 min]):::trigger
+  G[Sheets · ler agendamentos]:::api
+  F[Filter · janela D-1]:::proc
+  IF{Há linhas?}:::dec
+  NOP[No Operation]:::proc
+  EV[Calendar · get event]:::api
+  E[UAZAPI · envia ao cliente]:::out
+  U[Sheets · marca enviado]:::out
+
+  S --> G --> F --> IF
+  IF -->|não| NOP
+  IF -->|sim| EV --> E --> U
+</div>
+    </div>
+    <p><strong>Sticky note:</strong> "Deve ser enviado do número do corretor" — o disparo precisa usar a instância UAZAPI do corretor para o cliente reconhecer o remetente.</p>
+  </div>
+</section>
+
+<!-- FLUXO 07 -->
+<section id="fluxo07" class="flow-section">
+  <div class="flow-header">
+    <div>
+      <div class="badge">FLUXO 07</div>
+      <h2>Lembrete 1 hora antes do agendamento (H-1)</h2>
+    </div>
+    <span class="pill">8 nós · Cron 10 min</span>
+  </div>
+  <div class="flow-body">
+    <p>Espelha o fluxo 06 mas com janela de 1 hora. Acrescenta um nó <em>Buscar Visitas em 1 Hora</em> para garantir que somente eventos efetivamente próximos disparem o lembrete final.</p>
+    <div class="mermaid-wrap">
+<div class="mermaid">
+flowchart LR
+  classDef trigger fill:#8e44ad,stroke:#8e44ad,color:#fff
+  classDef proc fill:#f1f5f9,stroke:#475569,color:#1f2937
+  classDef api fill:#fef3c7,stroke:#b45309,color:#78350f
+  classDef dec fill:#fff3cd,stroke:#e67e22,color:#1f2937
+  classDef out fill:#dcfce7,stroke:#15803d,color:#14532d
+
+  S([Schedule · 10 min]):::trigger
+  BV[Calendar · busca visitas H-1]:::api
+  G[Sheets · ler agendamentos]:::api
+  F[Filter · janela H-1]:::proc
+  EV[Calendar · get event]:::api
+  E[UAZAPI · envia ao cliente]:::out
+  U[Sheets · marca enviado]:::out
+
+  S --> BV --> G --> F --> EV --> E --> U
+</div>
+    </div>
+    <h3>Diferença para o Fluxo 06</h3>
+    <p>06 confirma 24h antes (validar presença); 07 lembra 1h antes (tom mais direto). Ambos usam a mesma planilha, em colunas distintas, o que garante idempotência.</p>
+  </div>
+</section>
+
+<!-- ATENÇÕES -->
+<section class="section">
+  <h2>10. Pontos de atenção operacionais</h2>
+  <ul>
+    <li><strong>Persona Isabela</strong>: regras de negócio críticas (sigilo de endereço, regra dos 20%, MCMV/Banestes, funil obrigatório) estão no system prompt do Agent — qualquer mudança comercial passa por ali.</li>
+    <li><strong>Dois UAZAPI</strong>: <code>vixtates.uazapi.com</code> (cliente/corretor) e <code>automate-takeat.uazapi.com</code> (handoff Gabriel). Trocar token em um só lugar quebra o fluxo.</li>
+    <li><strong>Lock Redis</strong>: <code>salvaLockIA</code> evita duplicidade de resposta. Diminuir o Wait sem ajustar o lock pode causar respostas dobradas.</li>
+    <li><strong>Reativação manual</strong>: leads em <em>pause</em> ficam parados até o corretor digitar <code>/reativar</code> — não há expiração automática.</li>
+    <li><strong>Idempotência D-1 / H-1</strong>: os fluxos 06 e 07 marcam a planilha após o envio. Preservar essas colunas em qualquer manutenção.</li>
+    <li><strong>Histórico no Postgres</strong>: <code>salvaHistoricoIA</code> e <code>salvaHistoricoHumano</code> gravam tudo — definir TTL conforme política de retenção.</li>
+  </ul>
+  <div class="legend">
+    <span class="lk"><span class="dot" style="background:#1f3a93"></span>Trigger</span>
+    <span class="lk"><span class="dot" style="background:#16a085"></span>IA / Agent</span>
+    <span class="lk"><span class="dot" style="background:#e67e22"></span>Tool / decisão</span>
+    <span class="lk"><span class="dot" style="background:#8e44ad"></span>Cron</span>
+    <span class="lk"><span class="dot" style="background:#b45309"></span>API externa</span>
+    <span class="lk"><span class="dot" style="background:#15803d"></span>Saída (mensagem/registro)</span>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Documentação gerada para a equipe Takeat / RPA — Vixtates · 7 fluxos n8n · maio de 2026
+</footer>
+
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'default',
+    flowchart: { htmlLabels: true, curve: 'basis', useMaxWidth: true },
+    sequence: { useMaxWidth: true, wrap: true }
+  });
+</script>
+</body>
+</html>
