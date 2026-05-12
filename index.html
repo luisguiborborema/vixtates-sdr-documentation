@@ -616,7 +616,7 @@ flowchart LR
   D[trataDados]:::proc
   P[Pausa IA · Supabase chats=pause]:::db
   M[criaMensagemEquipe · wa.me + resumo]:::proc
-  E[Enviar Mensagem · TAKEAT]:::out
+  E[Enviar Mensagem · UAZAPI corretor]:::out
   R[retornoWorkflow]:::out
 
   T --> D --> P --> M --> E --> R
@@ -625,7 +625,7 @@ flowchart LR
       <div>
         <h3>Importante</h3>
         <ul>
-          <li>Usa instância <strong>automate-takeat.uazapi.com</strong> para mensagem ao corretor.</li>
+          <li>Usa uma <strong>instância UAZAPI dedicada</strong> (separada da instância principal) para enviar a mensagem ao corretor.</li>
           <li>Inclui dois nós Postgres de manutenção: <code>deletaHistoricoChatN8n</code> e <code>deletaConteudoChats</code>.</li>
           <li>A IA só volta com o comando <code>/reativar</code> digitado pelo corretor — processado no Fluxo 01.</li>
         </ul>
@@ -713,7 +713,7 @@ flowchart LR
   <h2>10. Pontos de atenção operacionais</h2>
   <ul>
     <li><strong>Persona Isabela</strong>: regras de negócio críticas (sigilo de endereço, regra dos 20%, MCMV/Banestes, funil obrigatório) estão no system prompt do Agent — qualquer mudança comercial passa por ali.</li>
-    <li><strong>Dois UAZAPI</strong>: <code>vixtates.uazapi.com</code> (cliente/corretor) e <code>automate-takeat.uazapi.com</code> (handoff Gabriel). Trocar token em um só lugar quebra o fluxo.</li>
+    <li><strong>Duas instâncias UAZAPI</strong>: a instância principal (<code>vixtates.uazapi.com</code>) atende cliente e corretor, e uma instância dedicada e separada é usada para o handoff ao Gabriel. Trocar token em um só lugar quebra o fluxo.</li>
     <li><strong>Lock Redis</strong>: <code>salvaLockIA</code> evita duplicidade de resposta. Diminuir o Wait sem ajustar o lock pode causar respostas dobradas.</li>
     <li><strong>Reativação manual</strong>: leads em <em>pause</em> ficam parados até o corretor digitar <code>/reativar</code> — não há expiração automática.</li>
     <li><strong>Idempotência D-1 / H-1</strong>: os fluxos 06 e 07 marcam a planilha após o envio. Preservar essas colunas em qualquer manutenção.</li>
@@ -732,7 +732,7 @@ flowchart LR
 </main>
 
 <footer>
-  Documentação gerada para a equipe Takeat / RPA — Vixtates · 7 fluxos n8n · maio de 2026
+  Documentação Vixtates · 7 fluxos n8n · maio de 2026
 </footer>
 
 <script>
